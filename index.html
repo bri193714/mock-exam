@@ -1,0 +1,1879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Serera Secondary School - Grade 11 & 12 Biology Mock Exam</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #0a0e1a;
+  --surface: #111827;
+  --surface2: #1a2236;
+  --border: #1e3a5f;
+  --accent: #00c6ff;
+  --accent2: #0072ff;
+  --gold: #f5c518;
+  --green: #22c55e;
+  --red: #ef4444;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Sora', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(0,198,255,.07), transparent 60%),
+    radial-gradient(ellipse at 80% 80%, rgba(0,114,255,.06), transparent 60%);
+  pointer-events: none;
+}
+
+.screen {
+  display: none;
+  width: 100%;
+  max-width: 860px;
+  position: relative;
+  z-index: 1;
+}
+
+.screen.active {
+  display: block;
+  animation: fadeUp .4s ease;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: none; }
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 35px;
+  box-shadow: 0 8px 40px rgba(0,0,0,.5);
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.badge {
+  display: inline-block;
+  background: linear-gradient(135deg,var(--accent2),var(--accent));
+  color: white;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  padding: 6px 15px;
+  border-radius: 20px;
+  margin-bottom: 14px;
+}
+
+h1 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+h1 span {
+  color: var(--accent);
+}
+
+.login-header p {
+  color: var(--muted);
+  font-size: .9rem;
+  margin-top: 12px;
+  line-height: 1.7;
+}
+
+.info-table {
+  border: 1px solid white;
+  border-collapse: collapse;
+  width: 100%;
+  margin: 15px 0;
+  font-size: .8rem;
+}
+
+.info-table th, .info-table td {
+  border: 1px solid white;
+  padding: 9px;
+  text-align: center;
+}
+
+.info-table thead {
+  background: var(--accent2);
+  color: white;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-size: .82rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 7px;
+  text-transform: uppercase;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 13px 16px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: 'Sora', sans-serif;
+  font-size: .95rem;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: var(--accent);
+}
+
+.btn-primary,
+.btn-secondary,
+#check-result-btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg,var(--accent2),var(--accent));
+  border: none;
+  border-radius: var(--radius);
+  color: white;
+  font-family: 'Sora', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: opacity .2s;
+}
+
+.btn-secondary {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: .9rem;
+  padding: 11px 14px;
+  width: auto;
+  margin-top: 0;
+}
+
+.btn-primary:hover,
+.btn-secondary:hover,
+#check-result-btn:hover {
+  opacity: .85;
+}
+
+.btn-success {
+  background: linear-gradient(135deg, #16a34a, var(--green));
+  color: #06140b;
+  border: none;
+}
+
+.btn-danger {
+  background: rgba(239, 68, 68, .16);
+  border: 1px solid rgba(239, 68, 68, .45);
+  color: #fca5a5;
+}
+
+button:disabled {
+  opacity: .4 !important;
+  cursor: not-allowed !important;
+}
+
+.login-error {
+  color: var(--red);
+  font-size: .85rem;
+  margin-top: 12px;
+  text-align: center;
+  min-height: 1.2em;
+}
+
+.student-profile {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px;
+  margin: 22px 0;
+}
+
+.student-profile h2 {
+  text-align: center;
+  color: var(--accent);
+  font-size: 1.1rem;
+  margin-bottom: 6px;
+}
+
+.student-profile .school-name {
+  text-align: center;
+  font-size: .85rem;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.profile-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: .9rem;
+}
+
+.profile-row:last-child {
+  border-bottom: none;
+}
+
+.profile-row span:first-child {
+  color: var(--muted);
+}
+
+.profile-row strong {
+  text-align: right;
+  color: var(--text);
+}
+
+.notice {
+  background: rgba(245,197,24,.08);
+  border: 1px solid rgba(245,197,24,.3);
+  color: var(--gold);
+  padding: 13px;
+  border-radius: 10px;
+  font-size: .85rem;
+  line-height: 1.6;
+  margin: 15px 0;
+  text-align: center;
+}
+
+/* EXAM */
+
+.quiz-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  gap: 12px;
+}
+
+.q-counter {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .9rem;
+  color: var(--muted);
+}
+
+.q-counter span {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+#timer-display {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+#timer-display.warn {
+  color: var(--gold);
+}
+
+#timer-display.danger {
+  color: var(--red);
+}
+
+.progress-track {
+  height: 7px;
+  background: var(--surface2);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 25px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg,var(--accent2),var(--accent));
+  width: 0%;
+  transition: width .3s;
+}
+
+#question-text {
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.7;
+  margin-bottom: 22px;
+}
+
+.answers-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.answer-label {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  cursor: pointer;
+  user-select: none;
+  line-height: 1.5;
+}
+
+.answer-label:hover {
+  border-color: var(--accent);
+}
+
+.answer-label input {
+  display: none;
+}
+
+.custom-check {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.custom-check::after {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0;
+}
+
+.answer-label input:checked ~ .custom-check {
+  border-color: var(--accent);
+}
+
+.answer-label input:checked ~ .custom-check::after {
+  opacity: 1;
+}
+
+.answer-label.selected {
+  border-color: var(--accent);
+  background: rgba(0,198,255,.07);
+}
+
+.quiz-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+#prev-btn,
+#next-btn {
+  width: auto;
+  min-width: 130px;
+  padding: 14px;
+  border-radius: var(--radius);
+  font-family: 'Sora', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: opacity .2s;
+}
+
+#prev-btn {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+#prev-btn:hover {
+  border-color: var(--accent);
+}
+
+#next-btn {
+  background: linear-gradient(135deg, var(--accent2), var(--accent));
+  border: none;
+  color: white;
+  margin-left: auto;
+}
+
+#next-btn:hover {
+  opacity: .85;
+}
+
+/* RESULT */
+
+.result-header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.result-header h1 {
+  font-size: 1.8rem;
+}
+
+.result-header p {
+  color: var(--muted);
+  margin-top: 10px;
+}
+
+.score-big {
+  text-align: center;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 35px 20px;
+  margin: 25px 0;
+}
+
+.score-big .num {
+  font-size: 4rem;
+  font-weight: 800;
+  color: var(--accent);
+  display: block;
+  line-height: 1.2;
+}
+
+.score-big .denom {
+  font-size: 1.2rem;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.waiting-box {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 25px;
+  text-align: center;
+  margin: 20px 0;
+}
+
+.waiting-box h2 {
+  color: var(--accent);
+  margin-bottom: 12px;
+  font-size: 1.2rem;
+}
+
+#waiting-timer {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--gold);
+  margin: 15px 0;
+}
+
+.waiting-box p {
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: .9rem;
+}
+
+/* ADMIN PANEL */
+
+.admin-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.admin-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface2);
+  color: var(--muted);
+  font-family: 'Sora', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  background: linear-gradient(135deg, var(--accent2), var(--accent));
+  color: white;
+  border-color: transparent;
+}
+
+.admin-section {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 18px;
+}
+
+.admin-section h3 {
+  color: var(--accent);
+  font-size: 1rem;
+  margin-bottom: 12px;
+}
+
+.status-pill {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: .78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status-open {
+  background: rgba(34, 197, 94, .16);
+  color: #86efac;
+  border: 1px solid rgba(34, 197, 94, .4);
+}
+
+.status-progress {
+  background: rgba(0, 198, 255, .14);
+  color: #7dd3fc;
+  border: 1px solid rgba(0, 198, 255, .38);
+}
+
+.status-locked {
+  background: rgba(245, 197, 24, .14);
+  color: var(--gold);
+  border: 1px solid rgba(245, 197, 24, .35);
+}
+
+.status-absent {
+  background: rgba(239, 68, 68, .16);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, .45);
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.admin-table-wrap {
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .82rem;
+}
+
+.admin-table th,
+.admin-table td {
+  border: 1px solid var(--border);
+  padding: 9px 10px;
+  text-align: left;
+}
+
+.admin-table th {
+  background: var(--surface);
+  color: var(--accent);
+}
+
+.action-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.small-btn {
+  padding: 7px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: 'Sora', sans-serif;
+  font-size: .78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.small-btn.release {
+  background: var(--green);
+  color: #06140b;
+  border-color: transparent;
+}
+
+.admin-msg {
+  color: #86efac;
+  font-size: .84rem;
+  margin-top: 8px;
+  min-height: 1.2em;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media(max-width:480px) {
+  .card {
+    padding: 23px 17px;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  .profile-row {
+    font-size: .8rem;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- UNIFIED LOGIN SCREEN (STUDENT OR ADMIN) -->
+<div class="screen active" id="login-screen">
+  <div class="card">
+
+    <div class="login-header">
+      <div class="badge">Serera Secondary School</div>
+      <h1>Biology Mock<br><span>Final Examination</span></h1>
+
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>Prepared by</th>
+            <th>Approved by</th>
+            <th>Allowed time</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Brihanu A.</td>
+            <td>Tagesse P.</td>
+            <td>30 minutes</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>
+        Sign in with your <strong>student username and password</strong> or your
+        <strong>admin username and password</strong>.
+      </p>
+    </div>
+
+    <div class="form-group">
+      <label>Username (Student or Admin)</label>
+      <input type="text" id="username-input" placeholder="Enter student or admin username" autocomplete="username">
+    </div>
+
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="password-input" placeholder="Enter your password" autocomplete="current-password">
+    </div>
+
+    <button class="btn-primary" id="login-btn">Log In</button>
+    <div class="login-error" id="login-error"></div>
+
+  </div>
+</div>
+
+<!-- ADMIN DASHBOARD SCREEN -->
+<div class="screen" id="admin-screen">
+  <div class="card">
+    <div class="admin-topbar">
+      <div>
+        <div class="badge">Admin Control Panel</div>
+        <h1 style="font-size:1.45rem;">Exam &amp; <span>Student Manager</span></h1>
+      </div>
+      <button type="button" class="btn-secondary" id="admin-logout-btn">Log Out</button>
+    </div>
+
+    <div class="admin-tabs">
+      <button type="button" class="tab-btn active" data-tab="tab-control">Exam Start Control</button>
+      <button type="button" class="tab-btn" data-tab="tab-students">Students &amp; Passwords</button>
+      <button type="button" class="tab-btn" data-tab="tab-results">Release Results</button>
+    </div>
+
+    <!-- TAB 1: EXAM START -->
+    <div id="tab-control" class="admin-section">
+      <h3>Exam Start Permission (2-Minute Launch Countdown)</h3>
+      <p style="color:var(--muted); font-size:.88rem; margin-bottom:12px;">
+        Status: <span id="admin-exam-status" class="status-pill status-locked">Locked</span>
+      </p>
+      <div class="action-row">
+        <button type="button" class="btn-secondary btn-success" id="allow-exam-btn">Allow Exam Start (2-Min Countdown)</button>
+        <button type="button" class="btn-secondary btn-danger" id="lock-exam-btn">Lock Exam Start</button>
+      </div>
+      <p style="color:var(--muted); font-size:.82rem; margin-top:12px; line-height:1.5;">
+        When allowed, students clicking <strong>Start Exam</strong> enter a <strong>02:00</strong> countdown before Question 1 opens.
+      </p>
+    </div>
+
+    <!-- TAB 2: STUDENTS -->
+    <div id="tab-students" class="admin-section hidden">
+      <h3>Add / Edit Student Username &amp; Password</h3>
+      <div class="admin-grid">
+        <div class="form-group" style="margin-bottom:0;">
+          <label>Username</label>
+          <input type="text" id="edit-username" placeholder="e.g. student.a">
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label>Full Name</label>
+          <input type="text" id="edit-name" placeholder="Student Name">
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label>Password</label>
+          <input type="text" id="edit-password" placeholder="New password">
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label>Stream</label>
+          <select id="edit-stream">
+            <option value="Natural Science">Natural Science</option>
+            <option value="Social Science">Social Science</option>
+          </select>
+        </div>
+      </div>
+      <div class="action-row" style="margin-bottom:14px;">
+        <button type="button" class="btn-secondary btn-success" id="save-student-btn">Save Student</button>
+        <button type="button" class="btn-secondary btn-danger" id="reset-students-btn">Reset Defaults</button>
+      </div>
+      <div class="admin-msg" id="student-admin-msg"></div>
+
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Username</th>
+              <th>Name</th>
+              <th>Stream</th>
+              <th>Password</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="admin-students-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 3: RESULTS & ATTENDANCE -->
+    <div id="tab-results" class="admin-section hidden">
+      <h3>Attendance, Submissions &amp; Result Release</h3>
+      <div class="action-row" style="margin-bottom:12px;">
+        <button type="button" class="btn-secondary btn-success" id="release-all-btn">Release All Results</button>
+        <button type="button" class="btn-secondary" id="download-pdf-report-btn">Download Exam Report (PDF)</button>
+        <button type="button" class="btn-secondary" id="refresh-submissions-btn">Refresh List</button>
+      </div>
+      <div class="admin-msg" id="results-admin-msg"></div>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>Username</th>
+              <th>Attendance</th>
+              <th>Score</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="admin-submissions-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STUDENT INFORMATION / START SCREEN -->
+<div class="screen" id="welcome-screen">
+  <div class="card">
+
+    <div class="login-header">
+      <div class="badge">Student Verification Successful</div>
+      <h1>Examination <span>Ready</span></h1>
+      <p>Please check your information before starting.</p>
+    </div>
+
+    <div class="student-profile">
+      <h2>SERERA SECONDARY SCHOOL</h2>
+      <div class="school-name">Biology Mock Final Examination</div>
+
+      <div class="profile-row">
+        <span>Student Name</span>
+        <strong id="profile-name"></strong>
+      </div>
+
+      <div class="profile-row">
+        <span>Username</span>
+        <strong id="profile-username"></strong>
+      </div>
+
+      <div class="profile-row">
+        <span>Stream</span>
+        <strong id="profile-stream"></strong>
+      </div>
+
+      <div class="profile-row">
+        <span>Exam Duration</span>
+        <strong>30 Minutes</strong>
+      </div>
+
+      <div class="profile-row">
+        <span>Total Questions</span>
+        <strong id="profile-total-q">30</strong>
+      </div>
+
+      <div class="profile-row">
+        <span>Total Marks</span>
+        <strong id="profile-total-marks">60</strong>
+      </div>
+    </div>
+
+    <div class="notice" id="start-permission-notice">
+      Waiting for admin to allow exam start. Once allowed, a 2-minute countdown runs before the exam begins.
+    </div>
+
+    <div class="waiting-box hidden" id="pre-exam-countdown-box">
+      <h2>Exam Starting Soon</h2>
+      <p>Admin has permitted the exam. Your exam begins automatically after the 2-minute countdown.</p>
+      <div id="pre-exam-timer">02:00</div>
+    </div>
+
+    <button class="btn-primary" id="start-exam-btn">
+      Start Exam
+    </button>
+
+  </div>
+</div>
+
+<!-- EXAM SCREEN -->
+<div class="screen" id="quiz-screen">
+  <div class="card">
+
+    <div class="quiz-top">
+      <div class="q-counter">
+        QUESTION <span id="q-num">1</span> /
+        <span id="q-total">30</span>
+      </div>
+
+      <div id="timer-display">30:00</div>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="prog-fill"></div>
+    </div>
+
+    <div id="question-text"></div>
+
+    <div class="answers-grid" id="answers-container"></div>
+
+    <div class="quiz-nav">
+      <button id="prev-btn" type="button">← Previous</button>
+      <button id="next-btn" type="button">Next →</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- RESULT WAITING SCREEN -->
+<div class="screen" id="result-screen">
+  <div class="card">
+
+    <div class="result-header">
+      <h1>Examination <span>Submitted</span></h1>
+      <p id="result-student-name"></p>
+    </div>
+
+    <div class="waiting-box" id="waiting-box">
+      <h2>Awaiting Admin Result Release</h2>
+      <p id="waiting-message">
+        Your submission has been recorded. The administrator must release your result before you can view it.
+      </p>
+      <div id="waiting-timer">HELD</div>
+    </div>
+
+    <div class="score-big hidden" id="score-panel">
+      <span class="num" id="final-score">0</span>
+      <div class="denom" id="score-denom">OUT OF 60</div>
+    </div>
+
+    <button id="check-result-btn" disabled>
+      Waiting for Admin Release
+    </button>
+
+  </div>
+</div>
+
+<script>
+/* =====================================================
+   STORAGE & ADMIN CREDENTIALS
+===================================================== */
+
+const ADMIN_CREDENTIALS = {
+  password: "serera12ad",
+  username: "serera.s"
+};
+
+const DEFAULT_USERS = {
+  "ashanafi.l": { name: "Ashanafi Lerago", password: "serera12a", stream: "Natural Science" },
+  "dubale.g": { name: "Dubale Gegebriel", password: "serera12b", stream: "Social Science" },
+  "habitamu.a": { name: "Habitamu Adise", password: "serera12c", stream: "Natural Science" },
+  "feleke.a": { name: "Feleke Anshiso", password: "serera12d", stream: "Social Science" },
+  "birtukan.l": { name: "Birtukan Lemma", password: "serera12e", stream: "Natural Science" },
+  "tirunesh.p": { name: "Tirunesh Petros", password: "serera12f", stream: "Social Science" },
+  "samuel.h": { name: "Samuel Haile", password: "serera12g", stream: "Natural Science" },
+  "rahel.d": { name: "Rahel Desta", password: "serera12h", stream: "Social Science" },
+  "nahom.w": { name: "Nahom Worku", password: "serera12i", stream: "Natural Science" }
+};
+
+const STORAGE_KEYS = {
+  users: "serera_bio_users_v1",
+  examAllowed: "serera_bio_exam_allowed_v1",
+  submissions: "serera_bio_submissions_v1",
+  attendance: "serera_bio_attendance_v1"
+};
+
+function cloneDefaults() {
+  return JSON.parse(JSON.stringify(DEFAULT_USERS));
+}
+
+function loadUsers() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEYS.users);
+    if (!raw) return cloneDefaults();
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === "object" ? parsed : cloneDefaults();
+  } catch {
+    return cloneDefaults();
+  }
+}
+
+function saveUsers(usersObj) {
+  localStorage.setItem(STORAGE_KEYS.users, JSON.stringify(usersObj));
+}
+
+function isExamAllowed() {
+  return localStorage.getItem(STORAGE_KEYS.examAllowed) === "true";
+}
+
+function setExamAllowed(allowed) {
+  localStorage.setItem(STORAGE_KEYS.examAllowed, allowed ? "true" : "false");
+}
+
+function loadSubmissions() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEYS.submissions);
+    return raw ? JSON.parse(raw) : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveSubmissions(subObj) {
+  localStorage.setItem(STORAGE_KEYS.submissions, JSON.stringify(subObj));
+}
+
+function loadAttendance() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEYS.attendance);
+    return raw ? JSON.parse(raw) : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveAttendance(attObj) {
+  localStorage.setItem(STORAGE_KEYS.attendance, JSON.stringify(attObj));
+}
+
+function recordAttendance(username, status) {
+  const att = loadAttendance();
+  const prev = att[username] || {};
+  // Do not downgrade Present (Submitted) back to In Progress on re-login
+  if (prev.status === "Present" && status === "In Progress") {
+    return;
+  }
+  att[username] = {
+    status,
+    updatedAt: new Date().toISOString()
+  };
+  saveAttendance(att);
+}
+
+let USERS = loadUsers();
+
+/* =====================================================
+   EXAM SETTINGS
+===================================================== */
+
+const EXAM_DURATION_SECONDS = 30 * 60;
+const PRE_EXAM_COUNTDOWN_SECONDS = 2 * 60;
+const MARK_PER_QUESTION = 2;
+
+let currentStudent = null;
+let currentUsername = "";
+
+let currentQ = 0;
+let score = 0;
+let userAnswers = [];
+
+let examTimerInterval = null;
+let preExamInterval = null;
+let releasePollInterval = null;
+
+let timeLeft = EXAM_DURATION_SECONDS;
+let examSubmitted = false;
+let preExamRunning = false;
+
+/* =====================================================
+   QUESTIONS (30 - NO GRADE/UNIT TAGS)
+===================================================== */
+
+const questions = [
+  {
+    q: "1. Designing high-speed train noses inspired by the kingfisher's beak is an example of:",
+    opts: ["A. Genetic engineering", "B. Biomimicry", "C. Bioremediation", "D. Cryopreservation"],
+    correct: 1,
+    explanation: "Biomimicry adapts biological designs to engineering problems."
+  },
+  {
+    q: "2. Which laboratory instrument provides the highest resolving power for observing viral capsids?",
+    opts: ["A. Compound light microscope", "B. Stereomicroscope", "C. Transmission electron microscope", "D. Hand lens"],
+    correct: 2,
+    explanation: "Electron beams have far shorter wavelengths than visible light, giving higher resolution."
+  },
+  {
+    q: "3. In research ethics, modifying an experimental protocol to minimize animal pain and distress illustrates:",
+    opts: ["A. Replacement", "B. Reduction", "C. Refinement", "D. Replication"],
+    correct: 2,
+    explanation: "Refinement reduces pain/distress; replacement substitutes non-animal models; reduction lowers sample size."
+  },
+  {
+    q: "4. Which symmetry allows an organism to be divided into equal halves along only one plane passing through the central axis?",
+    opts: ["A. Radial symmetry", "B. Bilateral symmetry", "C. Spherical symmetry", "D. Asymmetry"],
+    correct: 1,
+    explanation: "Bilateral symmetry yields left/right mirror halves along one plane."
+  },
+  {
+    q: "5. Honeybee production and management for honey and beeswax is termed:",
+    opts: ["A. Sericulture", "B. Apiculture", "C. Pisciculture", "D. Mariculture"],
+    correct: 1,
+    explanation: "Apiculture is beekeeping; sericulture is silkworm farming."
+  },
+  {
+    q: "6. A chick following the first moving object it sees shortly after hatching demonstrates:",
+    opts: ["A. Habituation", "B. Classical conditioning", "C. Imprinting", "D. Insight learning"],
+    correct: 2,
+    explanation: "Imprinting is rapid early attachment learning."
+  },
+  {
+    q: "7. Which model explains enzyme catalysis as a flexible active site that molds around the substrate?",
+    opts: ["A. Lock-and-key model", "B. Induced-fit model", "C. Fluid-mosaic model", "D. Chemiosmotic model"],
+    correct: 1,
+    explanation: "Induced fit accounts for conformational adjustment upon binding."
+  },
+  {
+    q: "8. A non-competitive inhibitor primarily reduces reaction rate by:",
+    opts: ["A. Competing directly for the active site", "B. Binding an allosteric site and altering enzyme conformation", "C. Lowering the pH of the substrate solution", "D. Increasing substrate solubility"],
+    correct: 1,
+    explanation: "Allosteric/non-competitive binding alters shape without competing at the active site."
+  },
+  {
+    q: "9. Boiling an enzyme for several minutes permanently stops catalysis mainly because of:",
+    opts: ["A. Substrate depletion", "B. Denaturation of tertiary/quaternary structure", "C. Competitive feedback", "D. Reversible phosphorylation"],
+    correct: 1,
+    explanation: "Heat disrupts bonds maintaining 3D enzyme structure."
+  },
+  {
+    q: "10. Which base pairing rule applies to a double-stranded DNA molecule?",
+    opts: ["A. A–U and G–C", "B. A–T and G–C", "C. A–G and T–C", "D. A–C and G–T"],
+    correct: 1,
+    explanation: "DNA pairs A with T and G with C."
+  },
+  {
+    q: "11. During protein synthesis, the process that synthesizes mRNA from a DNA template is:",
+    opts: ["A. Translation", "B. Transcription", "C. Replication", "D. Transduction"],
+    correct: 1,
+    explanation: "Transcription copies DNA into RNA."
+  },
+  {
+    q: "12. In a monohybrid cross between two heterozygous tall pea plants (Tt × Tt), what is the expected phenotypic ratio?",
+    opts: ["A. 1 : 1", "B. 9 : 3 : 3 : 1", "C. 3 : 1", "D. 1 : 2 : 1"],
+    correct: 2,
+    explanation: "Tt × Tt yields a 3 : 1 dominant-to-recessive phenotype ratio."
+  },
+  {
+    q: "13. Which joint allows rotational movement, such as turning the head side to side?",
+    opts: ["A. Hinge joint", "B. Ball-and-socket joint", "C. Pivot joint", "D. Fixed suture"],
+    correct: 2,
+    explanation: "Pivot joints allow rotation around one axis."
+  },
+  {
+    q: "14. Which structure connects skeletal muscle to bone?",
+    opts: ["A. Ligament", "B. Tendon", "C. Cartilage disc", "D. Synovial capsule"],
+    correct: 1,
+    explanation: "Tendons attach muscle to bone; ligaments connect bone to bone."
+  },
+  {
+    q: "15. Fertilization of a human ovum normally takes place in the:",
+    opts: ["A. Ovary", "B. Cervix", "C. Fallopian (oviduct) tube", "D. Uterine wall"],
+    correct: 2,
+    explanation: "Fertilization typically occurs in the fallopian tube/oviduct."
+  },
+  {
+    q: "16. Which factor is most likely to act as a density-independent limit on a population?",
+    opts: ["A. Interspecific competition for food", "B. Spread of a density-dependent parasite", "C. Severe wildfire or flash flood", "D. Territoriality among males"],
+    correct: 2,
+    explanation: "Weather/disasters affect populations regardless of density."
+  },
+  {
+    q: "17. Carrying capacity (K) represents:",
+    opts: ["A. Maximum birth rate in the absence of limits", "B. Maximum population size a habitat can sustain over time", "C. Minimum viable breeding group", "D. Total biomass of decomposers only"],
+    correct: 1,
+    explanation: "K is the sustainable upper population limit for an environment."
+  },
+  {
+    q: "18. Community-based forest protection and native seed conservation primarily support:",
+    opts: ["A. Biodiversity preservation", "B. Soil salinization", "C. Stratospheric ozone depletion", "D. Eutrophication"],
+    correct: 0,
+    explanation: "Habitat and seed conservation maintain biodiversity."
+  },
+  {
+    q: "19. Using engineered bacteria to produce human insulin is an application of:",
+    opts: ["A. Recombinant DNA technology", "B. Traditional selective breeding", "C. Mechanical filtration", "D. Vernalization"],
+    correct: 0,
+    explanation: "Recombinant DNA inserts human genes into expression hosts."
+  },
+  {
+    q: "20. Micropropagation (plant tissue culture) is especially valuable in agriculture for:",
+    opts: ["A. Generating genetically identical disease-free clones rapidly", "B. Increasing soil salinity tolerance via mutation only", "C. Replacing photosynthesis in mature trees", "D. Eliminating pollinators permanently"],
+    correct: 0,
+    explanation: "Tissue culture scales uniform, pathogen-screened plantlets."
+  },
+  {
+    q: "21. Degrading petroleum spills using hydrocarbon-metabolizing microbes is called:",
+    opts: ["A. Bioleaching", "B. Bioremediation", "C. Pasteurization", "D. Nitrification"],
+    correct: 1,
+    explanation: "Bioremediation uses organisms to detoxify pollutants."
+  },
+  {
+    q: "22. Anaerobic digestion of organic waste in a biodigester primarily yields:",
+    opts: ["A. Pure oxygen gas", "B. Biogas (rich in methane) and digestate fertilizer", "C. Sulfur dioxide", "D. Ozone"],
+    correct: 1,
+    explanation: "Anaerobic methanogenesis produces methane-rich biogas plus nutrient-rich sludge."
+  },
+  {
+    q: "23. Which feature distinguishes prokaryotic bacteria from eukaryotic fungi?",
+    opts: ["A. Presence of ribosomes", "B. Absence of a membrane-bound nucleus", "C. Presence of a cell wall", "D. Ability to exchange genetic material"],
+    correct: 1,
+    explanation: "Prokaryotes lack a membrane-bound nucleus."
+  },
+  {
+    q: "24. Retroviruses such as HIV store their genetic information as:",
+    opts: ["A. Double-stranded DNA only", "B. Single-stranded RNA that is reverse-transcribed into DNA", "C. Peptidoglycan rings", "D. Histone-bound plasmids"],
+    correct: 1,
+    explanation: "Retroviruses use reverse transcriptase to convert RNA genomes into cDNA."
+  },
+  {
+    q: "25. Which group of microorganisms is essential for converting atmospheric/organic nitrogen forms in soil nutrient cycling?",
+    opts: ["A. Nitrogen-fixing and nitrifying bacteria", "B. Prions only", "C. Viroids", "D. Malarial sporozoites"],
+    correct: 0,
+    explanation: "Nitrifying and nitrogen-fixing bacteria drive key nitrogen transformations."
+  },
+  {
+    q: "26. In Gram staining, Gram-positive bacteria retain the crystal violet–iodine complex mainly due to:",
+    opts: ["A. A thick peptidoglycan cell wall", "B. An outer lipopolysaccharide membrane", "C. Lack of teichoic acids", "D. Absence of a plasma membrane"],
+    correct: 0,
+    explanation: "Thick peptidoglycan traps crystal violet during decolorization."
+  },
+  {
+    q: "27. Where in a eukaryotic cell does glycolysis take place?",
+    opts: ["A. Mitochondrial matrix", "B. Cytosol (cytoplasm)", "C. Thylakoid lumen", "D. Inner mitochondrial cristae"],
+    correct: 1,
+    explanation: "Glycolysis is cytoplasmic."
+  },
+  {
+    q: "28. Which stage of photosynthesis directly fixes CO₂ into an organic intermediate?",
+    opts: ["A. Photolysis of water", "B. Calvin cycle (light-independent reactions)", "C. Cyclic electron flow in PS I", "D. Substrate-level phosphorylation"],
+    correct: 1,
+    explanation: "RuBisCO fixes CO₂ in the Calvin cycle."
+  },
+  {
+    q: "29. In aerobic respiration, the final electron acceptor of the electron transport chain is:",
+    opts: ["A. NADP⁺", "B. CO₂", "C. O₂", "D. Pyruvate"],
+    correct: 2,
+    explanation: "Oxygen accepts electrons to form water."
+  },
+  {
+    q: "30. Compared with complete aerobic respiration, lactic acid fermentation in muscle cells:",
+    opts: ["A. Produces a much lower net ATP yield per glucose", "B. Occurs inside the mitochondrial matrix", "C. Generates CO₂ as a byproduct", "D. Requires molecular oxygen as the terminal acceptor"],
+    correct: 0,
+    explanation: "Fermentation yields far less ATP per glucose than oxidative phosphorylation."
+  }
+];
+
+const TOTAL_MARKS = questions.length * MARK_PER_QUESTION;
+
+/* =====================================================
+   SCREEN CONTROL
+===================================================== */
+
+function switchScreen(from, to) {
+  document.getElementById(from).classList.remove("active");
+  document.getElementById(to).classList.add("active");
+}
+
+function formatMMSS(totalSec) {
+  const s = Math.max(0, totalSec);
+  return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+}
+
+/* =====================================================
+   UNIFIED LOGIN (STUDENT OR ADMIN)
+===================================================== */
+
+document.getElementById("login-btn").addEventListener("click", handleLogin);
+document.getElementById("password-input").addEventListener("keydown", e => { if (e.key === "Enter") handleLogin(); });
+document.getElementById("username-input").addEventListener("keydown", e => { if (e.key === "Enter") document.getElementById("password-input").focus(); });
+
+function handleLogin() {
+  USERS = loadUsers();
+  const username = document.getElementById("username-input").value.trim().toLowerCase();
+  const password = document.getElementById("password-input").value;
+  const error = document.getElementById("login-error");
+
+  if (!username || !password) {
+    error.textContent = "Please enter your username and password.";
+    return;
+  }
+
+  // Admin sign-in on the same login form
+  if (username === ADMIN_CREDENTIALS.username) {
+    if (password !== ADMIN_CREDENTIALS.password) {
+      error.textContent = "Incorrect admin username or password.";
+      return;
+    }
+    document.getElementById("password-input").value = "";
+    error.textContent = "";
+    renderAdminPanel();
+    switchScreen("login-screen", "admin-screen");
+    return;
+  }
+
+  // Student sign-in on the same login form
+  const student = USERS[username];
+  if (!student || student.password !== password) {
+    error.textContent = "Incorrect username or password.";
+    return;
+  }
+
+  currentStudent = student;
+  currentUsername = username;
+  recordAttendance(username, "In Progress");
+
+  document.getElementById("profile-name").textContent = student.name;
+  document.getElementById("profile-username").textContent = username;
+  document.getElementById("profile-stream").textContent = student.stream;
+  document.getElementById("profile-total-q").textContent = questions.length;
+  document.getElementById("profile-total-marks").textContent = TOTAL_MARKS;
+
+  updateWelcomeExamState();
+  document.getElementById("password-input").value = "";
+  error.textContent = "";
+
+  switchScreen("login-screen", "welcome-screen");
+}
+
+function updateWelcomeExamState() {
+  const notice = document.getElementById("start-permission-notice");
+  const btn = document.getElementById("start-exam-btn");
+  if (preExamRunning) return;
+
+  if (isExamAllowed()) {
+    notice.textContent = "Admin has allowed the exam. Click Start Exam to begin the 2-minute launch countdown.";
+    btn.disabled = false;
+  } else {
+    notice.textContent = "Exam start is currently locked by the admin. Please wait for permission.";
+    btn.disabled = true;
+  }
+}
+
+/* =====================================================
+   ADMIN PANEL
+===================================================== */
+
+document.getElementById("admin-logout-btn").addEventListener("click", () => {
+  document.getElementById("username-input").value = "";
+  document.getElementById("password-input").value = "";
+  switchScreen("admin-screen", "login-screen");
+});
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    const target = btn.dataset.tab;
+    ["tab-control", "tab-students", "tab-results"].forEach(id => {
+      document.getElementById(id).classList.toggle("hidden", id !== target);
+    });
+    if (target === "tab-students") renderStudentsTable();
+    if (target === "tab-results") renderSubmissionsTable();
+  });
+});
+
+document.getElementById("allow-exam-btn").addEventListener("click", () => {
+  setExamAllowed(true);
+  renderAdminStatus();
+  updateWelcomeExamState();
+});
+
+document.getElementById("lock-exam-btn").addEventListener("click", () => {
+  setExamAllowed(false);
+  renderAdminStatus();
+  updateWelcomeExamState();
+});
+
+function renderAdminStatus() {
+  const pill = document.getElementById("admin-exam-status");
+  if (isExamAllowed()) {
+    pill.textContent = "Allowed (2-Min Launch)";
+    pill.className = "status-pill status-open";
+  } else {
+    pill.textContent = "Locked";
+    pill.className = "status-pill status-locked";
+  }
+}
+
+function renderAdminPanel() {
+  renderAdminStatus();
+  renderStudentsTable();
+  renderSubmissionsTable();
+}
+
+document.getElementById("save-student-btn").addEventListener("click", () => {
+  const username = document.getElementById("edit-username").value.trim().toLowerCase();
+  const name = document.getElementById("edit-name").value.trim();
+  const password = document.getElementById("edit-password").value;
+  const stream = document.getElementById("edit-stream").value;
+  const msg = document.getElementById("student-admin-msg");
+
+  if (!username || !name || !password) {
+    msg.textContent = "Enter username, name, and password.";
+    return;
+  }
+
+  USERS = loadUsers();
+  USERS[username] = { name, password, stream };
+  saveUsers(USERS);
+  msg.textContent = "Saved credentials for " + username + ".";
+  renderStudentsTable();
+  renderSubmissionsTable();
+});
+
+document.getElementById("reset-students-btn").addEventListener("click", () => {
+  USERS = cloneDefaults();
+  saveUsers(USERS);
+  document.getElementById("student-admin-msg").textContent = "Reset student accounts to defaults.";
+  renderStudentsTable();
+  renderSubmissionsTable();
+});
+
+function renderStudentsTable() {
+  USERS = loadUsers();
+  const tbody = document.getElementById("admin-students-tbody");
+  tbody.innerHTML = "";
+
+  Object.entries(USERS).forEach(([username, info]) => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${username}</td>
+      <td>${info.name}</td>
+      <td>${info.stream}</td>
+      <td><code>${info.password}</code></td>
+      <td>
+        <div class="action-row">
+          <button type="button" class="small-btn" data-edit="${username}">Edit</button>
+          <button type="button" class="small-btn" data-del="${username}">Delete</button>
+        </div>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  tbody.querySelectorAll("[data-edit]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const u = btn.dataset.edit;
+      const info = USERS[u];
+      document.getElementById("edit-username").value = u;
+      document.getElementById("edit-name").value = info.name;
+      document.getElementById("edit-password").value = info.password;
+      document.getElementById("edit-stream").value = info.stream;
+    });
+  });
+
+  tbody.querySelectorAll("[data-del]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const u = btn.dataset.del;
+      delete USERS[u];
+      saveUsers(USERS);
+      renderStudentsTable();
+      renderSubmissionsTable();
+    });
+  });
+}
+
+function buildReportRows() {
+  const users = loadUsers();
+  const subs = loadSubmissions();
+  const att = loadAttendance();
+  const allUsernames = Array.from(new Set([...Object.keys(users), ...Object.keys(subs)]));
+
+  return allUsernames.map(username => {
+    const uInfo = users[username] || {};
+    const sub = subs[username] || null;
+    const aRec = att[username] || null;
+
+    let attendance = "Absent";
+    if (sub) {
+      attendance = "Present (Submitted)";
+    } else if (aRec && aRec.status === "In Progress") {
+      attendance = "In Progress / Logged In";
+    }
+
+    const name = sub ? sub.name : (uInfo.name || username);
+    const stream = sub ? sub.stream : (uInfo.stream || "N/A");
+    const marks = sub ? `${sub.marks} / ${TOTAL_MARKS}` : "0 / N/A";
+    const rawCorrect = sub ? `${sub.rawScore} / ${questions.length}` : "N/A";
+    const resultStatus = !sub ? "Not Submitted" : (sub.released ? "Released" : "Held");
+    const submittedAt = sub && sub.submittedAt ? sub.submittedAt.replace("T", " ").slice(0, 19) : "N/A";
+
+    return { name, username, stream, attendance, marks, rawCorrect, resultStatus, submittedAt, hasSub: Boolean(sub), released: Boolean(sub && sub.released) };
+  });
+}
+
+document.getElementById("refresh-submissions-btn").addEventListener("click", () => {
+  renderSubmissionsTable();
+  document.getElementById("results-admin-msg").textContent = "List refreshed.";
+});
+
+document.getElementById("release-all-btn").addEventListener("click", () => {
+  const subs = loadSubmissions();
+  Object.keys(subs).forEach(u => { subs[u].released = true; });
+  saveSubmissions(subs);
+  renderSubmissionsTable();
+  syncStudentResultRelease();
+  document.getElementById("results-admin-msg").textContent = "All submitted results released.";
+});
+
+function renderSubmissionsTable() {
+  const rows = buildReportRows();
+  const tbody = document.getElementById("admin-submissions-tbody");
+  tbody.innerHTML = "";
+
+  if (rows.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="6" style="color:var(--muted); text-align:center;">No students registered.</td></tr>`;
+    return;
+  }
+
+  rows.forEach(row => {
+    let attPill = '<span class="status-pill status-absent">Absent</span>';
+    if (row.attendance.startsWith("Present")) {
+      attPill = '<span class="status-pill status-open">Present (Submitted)</span>';
+    } else if (row.attendance.startsWith("In Progress")) {
+      attPill = '<span class="status-pill status-progress">In Progress / Logged In</span>';
+    }
+
+    let statusPill = '<span class="status-pill status-absent">Not Submitted</span>';
+    if (row.hasSub) {
+      statusPill = row.released
+        ? '<span class="status-pill status-open">Released</span>'
+        : '<span class="status-pill status-locked">Held</span>';
+    }
+
+    const actionHtml = row.hasSub
+      ? `<button type="button" class="small-btn release" data-release="${row.username}" ${row.released ? "disabled" : ""}>${row.released ? "Released" : "Release Result"}</button>`
+      : `<span style="color:var(--muted); font-size:.76rem;">—</span>`;
+
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${row.name}</td>
+      <td>${row.username}</td>
+      <td>${attPill}</td>
+      <td>${row.marks}</td>
+      <td>${statusPill}</td>
+      <td>${actionHtml}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  tbody.querySelectorAll("[data-release]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const u = btn.dataset.release;
+      const subsNow = loadSubmissions();
+      if (subsNow[u]) {
+        subsNow[u].released = true;
+        saveSubmissions(subsNow);
+        renderSubmissionsTable();
+        syncStudentResultRelease();
+      }
+    });
+  });
+}
+
+/* =====================================================
+   PDF REPORT EXPORT (PURE CLIENT-SIDE PDF 1.4)
+===================================================== */
+
+function escapePdfText(str) {
+  return String(str || "")
+    .replace(/[^\x20-\x7E]/g, "-")
+    .replace(/\\/g, "\\\\")
+    .replace(/\(/g, "\\(")
+    .replace(/\)/g, "\\)");
+}
+
+function buildExamReportPdfBytes(rows, generatedDate) {
+  const lines = [
+    "SERERA SECONDARY SCHOOL - BIOLOGY MOCK EXAM REPORT",
+    `Generated: ${generatedDate}   |   Total Marks: ${TOTAL_MARKS} (${questions.length} Qs x ${MARK_PER_QUESTION} pts)`,
+    "--------------------------------------------------------------------------------",
+    "Student Name         Username      Attendance            Score     Status",
+    "--------------------------------------------------------------------------------"
+  ];
+
+  rows.forEach(r => {
+    const colName = escapePdfText(r.name).padEnd(20).slice(0, 20);
+    const colUser = escapePdfText(r.username).padEnd(13).slice(0, 13);
+    const colAtt = escapePdfText(r.attendance).padEnd(21).slice(0, 21);
+    const colScore = escapePdfText(r.marks).padEnd(9).slice(0, 9);
+    const colStat = escapePdfText(r.resultStatus).slice(0, 14);
+    lines.push(`${colName} ${colUser} ${colAtt} ${colScore} ${colStat}`);
+  });
+
+  let streamOps = "BT\n/F1 9 Tf\n36 750 Td\n14 TL\n";
+  lines.forEach((line, idx) => {
+    if (idx === 0) {
+      streamOps += `/F1 12 Tf\n(${escapePdfText(line)}) Tj\nT*\n/F1 8.5 Tf\n`;
+    } else {
+      streamOps += `(${escapePdfText(line)}) Tj\nT*\n`;
+    }
+  });
+  streamOps += "ET\n";
+
+  const objects = [];
+  const addObj = body => {
+    objects.push(body);
+    return objects.length;
+  };
+
+  const catalogId = addObj("<< /Type /Catalog /Pages 2 0 R >>");
+  const pagesId = addObj("<< /Type /Pages /Kids [3 0 R] /Count 1 >>");
+  const pageId = addObj("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>");
+  const fontId = addObj("<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>");
+  const contentId = addObj(`<< /Length ${streamOps.length} >>\nstream\n${streamOps}endstream`);
+
+  void catalogId; void pagesId; void pageId; void fontId; void contentId;
+
+  let pdf = "%PDF-1.4\n";
+  const offsets = [0];
+  objects.forEach((body, i) => {
+    offsets.push(pdf.length);
+    pdf += `${i + 1} 0 obj\n${body}\nendobj\n`;
+  });
+
+  const xrefOffset = pdf.length;
+  pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
+  for (let i = 1; i <= objects.length; i++) {
+    pdf += `${String(offsets[i]).padStart(10, "0")} 00000 n \n`;
+  }
+  pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`;
+
+  return new TextEncoder().encode(pdf);
+}
+
+document.getElementById("download-pdf-report-btn").addEventListener("click", () => {
+  const rows = buildReportRows();
+  const today = new Date().toISOString().slice(0, 10);
+  const bytes = buildExamReportPdfBytes(rows, today);
+  const blob = new Blob([bytes], { type: "application/pdf" });
+  const url = URL.createObjectURL(blob);
+
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `serera-biology-exam-report-${today}.pdf`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+  document.getElementById("results-admin-msg").textContent =
+    `Downloaded serera-biology-exam-report-${today}.pdf`;
+});
+
+/* =====================================================
+   START EXAM (2-MINUTE COUNTDOWN AFTER ADMIN ALLOWS)
+===================================================== */
+
+document.getElementById("start-exam-btn").addEventListener("click", function() {
+  if (!currentStudent || examSubmitted || preExamRunning) return;
+  if (!isExamAllowed()) {
+    updateWelcomeExamState();
+    return;
+  }
+
+  preExamRunning = true;
+  this.disabled = true;
+  this.textContent = "Countdown Running...";
+  document.getElementById("start-permission-notice").classList.add("hidden");
+  document.getElementById("pre-exam-countdown-box").classList.remove("hidden");
+
+  let preLeft = PRE_EXAM_COUNTDOWN_SECONDS;
+  document.getElementById("pre-exam-timer").textContent = formatMMSS(preLeft);
+
+  clearInterval(preExamInterval);
+  preExamInterval = setInterval(() => {
+    preLeft--;
+    document.getElementById("pre-exam-timer").textContent = formatMMSS(preLeft);
+
+    if (preLeft <= 0) {
+      clearInterval(preExamInterval);
+      preExamRunning = false;
+      beginActualExam();
+    }
+  }, 1000);
+});
+
+function beginActualExam() {
+  currentQ = 0;
+  score = 0;
+  userAnswers = new Array(questions.length).fill(null);
+  timeLeft = EXAM_DURATION_SECONDS;
+
+  document.getElementById("q-total").textContent = questions.length;
+  switchScreen("welcome-screen", "quiz-screen");
+
+  renderQuestion();
+  updateTimerDisplay();
+
+  clearInterval(examTimerInterval);
+  examTimerInterval = setInterval(() => {
+    timeLeft--;
+    updateTimerDisplay();
+    if (timeLeft <= 0) submitExam();
+  }, 1000);
+}
+
+/* =====================================================
+   DISPLAY & NAVIGATE QUESTIONS
+===================================================== */
+
+function renderQuestion() {
+  const question = questions[currentQ];
+  const savedAnswer = userAnswers[currentQ];
+
+  document.getElementById("q-num").textContent = currentQ + 1;
+  document.getElementById("q-total").textContent = questions.length;
+  document.getElementById("question-text").textContent = question.q;
+  document.getElementById("prog-fill").style.width = (((currentQ + 1) / questions.length) * 100) + "%";
+
+  const container = document.getElementById("answers-container");
+  container.innerHTML = "";
+
+  question.opts.forEach((option, index) => {
+    const label = document.createElement("label");
+    label.className = "answer-label";
+
+    const radio = document.createElement("input");
+    radio.type = "radio";
+    radio.name = "answer";
+    radio.value = index;
+
+    if (savedAnswer === index) {
+      radio.checked = true;
+      label.classList.add("selected");
+    }
+
+    const check = document.createElement("span");
+    check.className = "custom-check";
+
+    const text = document.createElement("span");
+    text.textContent = option;
+
+    radio.addEventListener("change", () => selectAnswer(index));
+
+    label.appendChild(radio);
+    label.appendChild(check);
+    label.appendChild(text);
+    container.appendChild(label);
+  });
+
+  document.getElementById("prev-btn").style.visibility = currentQ === 0 ? "hidden" : "visible";
+  const nextButton = document.getElementById("next-btn");
+  nextButton.textContent = currentQ === questions.length - 1 ? "Submit Exam" : "Next →";
+}
+
+function selectAnswer(selectedIndex) {
+  if (examSubmitted) return;
+  userAnswers[currentQ] = selectedIndex;
+  document.querySelectorAll(".answer-label").forEach((label, index) => {
+    label.classList.toggle("selected", index === selectedIndex);
+  });
+}
+
+document.getElementById("prev-btn").addEventListener("click", () => {
+  if (examSubmitted || currentQ === 0) return;
+  currentQ--;
+  renderQuestion();
+});
+
+document.getElementById("next-btn").addEventListener("click", () => {
+  if (examSubmitted) return;
+  if (currentQ < questions.length - 1) {
+    currentQ++;
+    renderQuestion();
+  } else {
+    submitExam();
+  }
+});
+
+function updateTimerDisplay() {
+  const timer = document.getElementById("timer-display");
+  timer.textContent = formatMMSS(timeLeft);
+  timer.classList.remove("warn", "danger");
+  if (timeLeft <= 300 && timeLeft > 60) timer.classList.add("warn");
+  if (timeLeft <= 60) timer.classList.add("danger");
+}
+
+/* =====================================================
+   SUBMIT & ADMIN-RELEASED RESULT
+===================================================== */
+
+function submitExam() {
+  if (examSubmitted) return;
+  examSubmitted = true;
+  clearInterval(examTimerInterval);
+
+  score = 0;
+  questions.forEach((question, index) => {
+    if (userAnswers[index] === question.correct) score++;
+  });
+
+  const finalMark = score * MARK_PER_QUESTION;
+  recordAttendance(currentUsername, "Present");
+
+  const subs = loadSubmissions();
+  const alreadyReleased = Boolean(subs[currentUsername] && subs[currentUsername].released);
+  subs[currentUsername] = {
+    name: currentStudent.name,
+    stream: currentStudent.stream,
+    rawScore: score,
+    marks: finalMark,
+    answers: [...userAnswers],
+    released: alreadyReleased,
+    submittedAt: new Date().toISOString()
+  };
+  saveSubmissions(subs);
+
+  document.getElementById("result-student-name").textContent = currentStudent.name + " — " + currentStudent.stream;
+  document.getElementById("final-score").textContent = finalMark;
+  document.getElementById("score-denom").textContent = "OUT OF " + TOTAL_MARKS;
+
+  document.getElementById("waiting-box").classList.remove("hidden");
+  document.getElementById("score-panel").classList.add("hidden");
+
+  switchScreen("quiz-screen", "result-screen");
+  syncStudentResultRelease();
+
+  clearInterval(releasePollInterval);
+  releasePollInterval = setInterval(syncStudentResultRelease, 1500);
+}
+
+function syncStudentResultRelease() {
+  if (!currentUsername) return;
+  const subs = loadSubmissions();
+  const record = subs[currentUsername];
+  const checkButton = document.getElementById("check-result-btn");
+  const msg = document.getElementById("waiting-message");
+  const timer = document.getElementById("waiting-timer");
+
+  if (record && record.released) {
+    timer.textContent = "RELEASED";
+    msg.textContent = "The administrator has released your result.";
+    checkButton.disabled = false;
+    checkButton.textContent = "Check My Result";
+  } else {
+    timer.textContent = "HELD";
+    msg.textContent = "Your submission is held until the administrator releases your result.";
+    checkButton.disabled = true;
+    checkButton.textContent = "Waiting for Admin Release";
+  }
+}
+
+document.getElementById("check-result-btn").addEventListener("click", function() {
+  const subs = loadSubmissions();
+  const record = subs[currentUsername];
+  if (!record || !record.released || !examSubmitted) return;
+
+  document.getElementById("final-score").textContent = record.marks;
+  document.getElementById("waiting-box").classList.add("hidden");
+  document.getElementById("score-panel").classList.remove("hidden");
+  this.disabled = true;
+  this.textContent = "Result Checked";
+});
+
+window.addEventListener("storage", () => {
+  updateWelcomeExamState();
+  syncStudentResultRelease();
+  if (document.getElementById("admin-screen").classList.contains("active")) {
+    renderAdminPanel();
+  }
+});
+
+/* =====================================================
+   INITIAL SETTINGS
+===================================================== */
+
+document.getElementById("q-total").textContent = questions.length;
+document.getElementById("profile-total-q").textContent = questions.length;
+document.getElementById("profile-total-marks").textContent = TOTAL_MARKS;
+document.getElementById("score-denom").textContent = "OUT OF " + TOTAL_MARKS;
+</script>
+
+</body>
+</html>
